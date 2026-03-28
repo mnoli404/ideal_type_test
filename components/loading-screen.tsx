@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Heart } from "lucide-react";
+import { Heart, Loader2 } from "lucide-react";
+import { Header } from "./header";
 import type { Gender } from "@/app/page";
 
 interface LoadingScreenProps {
@@ -10,29 +11,28 @@ interface LoadingScreenProps {
 }
 
 const loadingMessages = [
-  "💕 당신의 답변을 분석 중...",
-  "🔍 데이터베이스에서 이상형 검색 중...",
-  "💘 호환성 체크 중...",
-  "🔥 과몰입 레벨 측정 중...",
-  "✨ 운명의 언어를 찾았어요!",
-  "💝 결과 페이지 로딩 중..."
+  "당신의 답변을 분석 중...",
+  "데이터베이스에서 이상형 검색 중...",
+  "호환성 체크 중...",
+  "과몰입 레벨 측정 중...",
+  "운명의 언어를 찾았어요!",
+  "결과 페이지 로딩 중..."
 ];
 
 export function LoadingScreen({ userName, gender }: LoadingScreenProps) {
   const [currentMessage, setCurrentMessage] = useState(0);
-  const [hearts, setHearts] = useState<Array<{ id: number; left: number; delay: number; size: number }>>([]);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Generate random hearts
-    const newHearts = [...Array(30)].map((_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      delay: Math.random() * 2,
-      size: 16 + Math.random() * 20
-    }));
-    setHearts(newHearts);
+    // Progress animation
+    const progressInterval = setInterval(() => {
+      setProgress(prev => {
+        if (prev >= 100) return 100;
+        return prev + 2;
+      });
+    }, 50);
 
-    // Cycle through messages
+    // Message cycling
     const messageInterval = setInterval(() => {
       setCurrentMessage(prev => {
         if (prev < loadingMessages.length - 1) {
@@ -43,113 +43,104 @@ export function LoadingScreen({ userName, gender }: LoadingScreenProps) {
     }, 500);
 
     return () => {
+      clearInterval(progressInterval);
       clearInterval(messageInterval);
     };
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-pink-300 via-pink-200 to-pink-100 flex flex-col items-center justify-center p-4 overflow-hidden relative">
-      {/* Animated hearts rising up */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {hearts.map((heart) => (
+    <div className="min-h-screen flex flex-col bg-background">
+      <Header currentTab="love-lab" />
+
+      {/* Floating hearts background */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        {[...Array(12)].map((_, i) => (
           <Heart
-            key={heart.id}
-            className="absolute text-pink-400/60 animate-[rise_3s_ease-in-out_infinite]"
+            key={i}
+            className="absolute text-primary/20 animate-float"
             style={{
-              left: `${heart.left}%`,
-              bottom: "-20px",
-              animationDelay: `${heart.delay}s`,
+              left: `${5 + i * 8}%`,
+              top: `${10 + (i % 4) * 20}%`,
+              animationDelay: `${i * 0.3}s`,
+              animationDuration: `${3 + (i % 3)}s`,
             }}
-            size={heart.size}
+            size={16 + (i % 4) * 8}
+            fill="currentColor"
           />
         ))}
       </div>
 
-      {/* Main content */}
-      <div className="relative z-10 text-center max-w-md w-full">
-        {/* Spinning loader */}
-        <div className="mb-8 relative">
-          <div className="w-32 h-32 mx-auto relative">
-            {/* Outer ring */}
-            <div className="absolute inset-0 rounded-full border-8 border-pink-200 animate-pulse" />
-            {/* Spinning ring */}
-            <div className="absolute inset-0 rounded-full border-8 border-transparent border-t-pink-500 animate-spin" />
-            {/* Center heart */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Heart className="w-12 h-12 text-pink-500 animate-pulse" fill="currentColor" />
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-8 relative z-10">
+        <div className="w-full max-w-md text-center">
+          {/* Spinning Loader */}
+          <div className="mb-8 relative">
+            <div className="w-32 h-32 mx-auto relative">
+              {/* Outer ring */}
+              <div className="absolute inset-0 rounded-full border-4 border-primary/20" />
+              {/* Spinning ring */}
+              <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary animate-spin" />
+              {/* Inner spinning ring */}
+              <div className="absolute inset-2 rounded-full border-4 border-transparent border-b-accent animate-spin" style={{ animationDirection: "reverse", animationDuration: "1.5s" }} />
+              {/* Center icon */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Heart className="w-10 h-10 text-primary animate-pulse" fill="currentColor" />
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* User name */}
-        <h2 className="text-2xl font-bold text-pink-600 mb-4">
-          {userName}님의 이상형 분석 중...
-        </h2>
+          {/* User Name */}
+          <h2 className="text-2xl font-display text-foreground mb-2">
+            {userName}님의 이상형 분석 중...
+          </h2>
 
-        {/* Flirty waiting message */}
-        <div className="mb-4 text-lg text-pink-500 animate-pulse">
-          {gender === "male" ? "👨‍💻 멋진 남자친구가" : "👩‍💻 매력적인 여자친구가"} 준비 중이에요~
-        </div>
+          {/* Gender specific message */}
+          <p className="text-muted-foreground mb-8">
+            {gender === "male" ? "멋진 남자친구가" : "매력적인 여자친구가"} 준비 중이에요
+          </p>
 
-        {/* Loading messages */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-xl border-4 border-pink-300 min-h-[180px] flex flex-col justify-center">
-          <div className="space-y-2">
-            {loadingMessages.slice(0, currentMessage + 1).map((message, index) => (
-              <p
-                key={index}
-                className={`text-base transition-all duration-300 ${
-                  index === currentMessage
-                    ? "text-pink-600 font-bold animate-pulse"
-                    : "text-pink-400"
-                }`}
-              >
-                {index < currentMessage ? "✓ " : ""}{message}
-              </p>
-            ))}
+          {/* Loading Messages Box */}
+          <div className="bg-card border border-primary/20 rounded-xl p-6 mb-6">
+            <div className="space-y-2">
+              {loadingMessages.slice(0, currentMessage + 1).map((message, index) => (
+                <div
+                  key={index}
+                  className={`flex items-center gap-2 text-sm transition-all duration-300 ${
+                    index === currentMessage
+                      ? "text-primary font-bold"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  {index < currentMessage ? (
+                    <span className="text-primary">✓</span>
+                  ) : index === currentMessage ? (
+                    <Loader2 className="w-4 h-4 animate-spin text-primary" />
+                  ) : null}
+                  <span>{message}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Progress Bar */}
+          <div className="w-full bg-muted rounded-full h-3 overflow-hidden mb-4">
+            <div 
+              className="bg-gradient-to-r from-primary to-accent h-full rounded-full transition-all duration-100"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+
+          <p className="text-xs text-muted-foreground">
+            잠시만 기다려주세요... 운명의 언어가 다가오고 있어요!
+          </p>
+
+          {/* Cheesy Message */}
+          <div className="mt-6 bg-primary/10 border border-primary/20 rounded-lg p-3">
+            <p className="text-xs text-primary italic">
+              두근거림은 정상입니다. 심장이 컴파일되는 소리예요
+            </p>
           </div>
         </div>
-
-        {/* Loading bar */}
-        <div className="mt-6 w-full bg-pink-200 rounded-full h-3 overflow-hidden border border-pink-300">
-          <div 
-            className="bg-gradient-to-r from-pink-400 to-rose-500 h-full rounded-full animate-[loading_3s_ease-out_forwards]"
-          />
-        </div>
-
-        {/* Fun text */}
-        <p className="mt-4 text-pink-500 text-sm">
-          잠시만 기다려주세요... 운명의 언어가 다가오고 있어요! 💕
-        </p>
-
-        {/* Extra cheesy message */}
-        <div className="mt-4 bg-pink-100 rounded-xl p-3 border-2 border-pink-200">
-          <p className="text-pink-600 text-xs italic">
-            ※ 두근거림은 정상입니다. 심장이 컴파일되는 소리예요 ※
-          </p>
-        </div>
-      </div>
-
-      {/* CSS for custom animations */}
-      <style jsx>{`
-        @keyframes rise {
-          0% {
-            transform: translateY(0) rotate(0deg);
-            opacity: 1;
-          }
-          100% {
-            transform: translateY(-100vh) rotate(360deg);
-            opacity: 0;
-          }
-        }
-        @keyframes loading {
-          0% {
-            width: 0%;
-          }
-          100% {
-            width: 100%;
-          }
-        }
-      `}</style>
+      </main>
     </div>
   );
 }

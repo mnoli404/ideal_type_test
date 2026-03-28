@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronRight } from "lucide-react";
+import { Heart, AlertCircle, Code } from "lucide-react";
 import { quizQuestions } from "@/lib/quiz-data";
+import { Header } from "./header";
+import { BottomNav } from "./bottom-nav";
 
 interface QuizScreenProps {
   userName: string;
@@ -43,108 +45,129 @@ export function QuizScreen({ userName, onComplete }: QuizScreenProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center p-4 overflow-hidden relative">
+    <div className="min-h-screen flex flex-col bg-background">
+      <Header currentTab="love-lab" />
 
-      {/* Main content */}
-      <div className="relative z-10 w-full max-w-md flex flex-col min-h-screen py-6">
-        {/* Progress bar */}
-        <div className="mb-6">
-          <div className="flex justify-between items-center mb-2">
-            <span className="text-primary font-bold text-sm">
-              Q{currentQuestion + 1} / {quizQuestions.length}
-            </span>
-            <span className="text-muted-foreground text-sm">
-              {userName}님의 이상형 찾는 중... 💕
-            </span>
-          </div>
-          <div className="w-full bg-muted rounded-full h-4 overflow-hidden border-2 border-primary/30">
-            <div
-              className="bg-gradient-to-r from-primary to-accent h-full rounded-full transition-all duration-500 ease-out relative"
-              style={{ width: `${progress}%` }}
-            >
-              <div className="absolute inset-0 bg-white/30 animate-pulse" />
-            </div>
-          </div>
-        </div>
-
-        {/* Question card */}
-        <div 
-          className={`bg-card/90 backdrop-blur-sm rounded-3xl p-6 shadow-xl border-4 border-primary/50 flex-1 flex flex-col transition-all duration-300 ${isAnimating ? "opacity-50 scale-95" : ""}`}
-        >
-          {/* Question number badge */}
-          <div className="flex justify-center mb-4">
-            <div className="bg-gradient-to-r from-primary to-accent text-primary-foreground px-6 py-2 rounded-full font-bold text-lg shadow-lg">
-              💝 질문 {currentQuestion + 1}
-            </div>
-          </div>
-
-          {/* Question text */}
-          <div className="text-center mb-8 flex-shrink-0">
-            <h2 className="text-xl md:text-2xl font-bold text-foreground leading-relaxed">
-              {question.question}
-            </h2>
-          </div>
-
-          {/* Options */}
-          <div className="space-y-4 flex-1 flex flex-col justify-center">
-            {question.options.map((option, index) => (
-              <button
-                key={index}
-                onClick={() => handleSelect(index)}
-                disabled={isAnimating}
-                className={`w-full p-5 rounded-2xl text-left text-lg font-medium transition-all duration-300 border-2 ${
-                  selectedOption === index
-                    ? "bg-gradient-to-r from-primary to-accent text-primary-foreground border-primary shadow-lg scale-[1.02] ring-4 ring-primary/30"
-                    : "bg-muted text-foreground border-primary/30 hover:bg-primary/10 hover:border-primary/50 hover:shadow-md"
+      {/* Progress Hearts */}
+      <div className="bg-gradient-to-b from-primary/10 to-transparent py-4">
+        <div className="max-w-md mx-auto px-4">
+          <div className="flex items-center justify-center gap-1">
+            {quizQuestions.map((_, i) => (
+              <Heart
+                key={i}
+                className={`w-4 h-4 transition-all ${
+                  i <= currentQuestion
+                    ? "text-primary fill-primary"
+                    : "text-primary/30"
                 }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-                    selectedOption === index
-                      ? "bg-primary-foreground text-primary"
-                      : "bg-primary/20 text-primary"
-                  }`}>
-                    {index === 0 ? "A" : "B"}
-                  </span>
-                  <span className="flex-1">{option.text}</span>
-                </div>
-              </button>
+              />
             ))}
           </div>
+        </div>
+      </div>
 
-          {/* Next button */}
-          <div className="mt-6 flex-shrink-0">
-            <button
-              onClick={handleNext}
-              disabled={selectedOption === null || isAnimating}
-              className={`w-full py-4 rounded-full text-lg font-bold transition-all duration-300 flex items-center justify-center gap-2 ${
-                selectedOption !== null
-                  ? "bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl hover:scale-[1.02]"
-                  : "bg-muted text-muted-foreground cursor-not-allowed"
-              }`}
-            >
-              {currentQuestion < quizQuestions.length - 1 ? (
-                <>
-                  다음 질문으로 <ChevronRight size={24} />
-                </>
-              ) : (
-                <>
-                  💕 결과 보기 💕
-                </>
-              )}
-            </button>
+      <main className="flex-1 flex flex-col items-center px-4 py-6 pb-24 md:pb-8">
+        {/* Question Badge */}
+        <div className="flex items-center gap-2 mb-6">
+          <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center">
+            <Code className="w-5 h-5 text-primary" />
+          </div>
+          <div className="text-xs font-medium text-muted-foreground">
+            <span className="text-primary">C++ Cutie</span>
           </div>
         </div>
 
-        {/* Fun messages */}
-        <div className="mt-4 text-center">
-          <p className="text-primary text-sm italic animate-pulse">
-            {currentQuestion < 3 && "두근두근... 어떤 언어가 나올까? 💓"}
-            {currentQuestion >= 3 && currentQuestion < 6 && "점점 윤곽이 드러나고 있어요...! 👀"}
-            {currentQuestion >= 6 && "거의 다 왔어요! 운명의 언어가 기다리고 있어요! ✨"}
-          </p>
+        {/* Question Number */}
+        <div className="text-center mb-4">
+          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+            QUESTION 0{currentQuestion + 1}: THE CRASH TEST
+          </span>
         </div>
-      </div>
+
+        {/* Question Text */}
+        <div className="text-center mb-8 max-w-lg">
+          <h2 className="text-2xl md:text-3xl font-display text-foreground leading-relaxed">
+            {question.question}
+          </h2>
+        </div>
+
+        {/* Options */}
+        <div className="w-full max-w-md space-y-4">
+          {question.options.map((option, index) => (
+            <button
+              key={index}
+              onClick={() => handleSelect(index)}
+              disabled={isAnimating}
+              className={`w-full p-5 rounded-2xl text-left transition-all duration-300 border-2 flex items-start gap-4 ${
+                selectedOption === index
+                  ? "border-primary bg-primary/10 shadow-lg shadow-primary/20"
+                  : "border-primary/20 bg-card hover:border-primary/40 hover:bg-primary/5"
+              }`}
+            >
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${
+                  selectedOption === index
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-primary/20 text-primary"
+                }`}
+              >
+                {index === 0 ? "A" : "B"}
+              </div>
+              <div>
+                <p className="font-medium text-foreground">{`'`}{option.text}{`'`}</p>
+                <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">
+                  {index === 0 ? "FLIRTY MODE" : "COLD LOGIC"}
+                </p>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {/* Next Button */}
+        <div className="w-full max-w-md mt-6">
+          <button
+            onClick={handleNext}
+            disabled={selectedOption === null || isAnimating}
+            className={`w-full py-4 rounded-full font-bold text-lg transition-all flex items-center justify-center gap-2 ${
+              selectedOption !== null
+                ? "bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl hover:scale-[1.02]"
+                : "bg-muted text-muted-foreground cursor-not-allowed"
+            }`}
+          >
+            {currentQuestion < quizQuestions.length - 1 ? (
+              <>다음 질문으로</>
+            ) : (
+              <>결과 보기</>
+            )}
+          </button>
+        </div>
+
+        {/* Hint Box */}
+        <div className="w-full max-w-md mt-6">
+          <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-muted-foreground">
+              {userName}님의 답변으로 당신이 Python인지 Stoic SQL인지 판단합니다...
+            </p>
+          </div>
+        </div>
+
+        {/* Progress Bar */}
+        <div className="w-full max-w-md mt-6">
+          <div className="flex justify-between text-xs text-muted-foreground mb-2">
+            <span>진행률</span>
+            <span>{Math.round(progress)}%</span>
+          </div>
+          <div className="w-full bg-muted rounded-full h-2 overflow-hidden">
+            <div
+              className="bg-gradient-to-r from-primary to-accent h-full rounded-full transition-all duration-500"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </div>
+      </main>
+
+      <BottomNav currentTab="love-lab" />
     </div>
   );
 }
