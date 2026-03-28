@@ -1,326 +1,400 @@
-// 퀴즈 질문 데이터
-export const quizQuestions = [
+/** 퀴즈에서 선택지에 노출되는 텍스트와, 결과 집계용 언어 태그 (화면에는 태그 미표시) */
+export type QuizOption = {
+  text: string;
+  /** 파트너 id와 동일한 문자열. `c`만 예외로 계산 시 `cpp`에 합산 */
+  languages: readonly string[];
+};
+
+export type QuizQuestion = {
+  id: number;
+  question: string;
+  options: readonly [QuizOption, QuizOption];
+};
+
+export const quizQuestions: readonly QuizQuestion[] = [
   {
     id: 1,
-    question: "연인과의 첫 데이트, 당신의 스타일은?",
+    question: "연인의 옷 스타일이 매번 다르다면?",
     options: [
-      { text: "철저하게 계획된 완벽한 코스", trait: "structured" },
-      { text: "그날 기분에 따라 즉흥적으로!", trait: "flexible" }
-    ]
+      { text: "예측할 수 없어서 더 끌려..", languages: ["javascript", "swift"] },
+      {
+        text: "변함없는 게 더 좋아. 10년째 변함없는 수트 스타일이 더 좋은걸?",
+        languages: ["java", "csharp"],
+      },
+    ],
   },
   {
     id: 2,
-    question: "연인이 갑자기 \"나 요즘 힘들어...\"라고 말하면?",
+    question: "연인과 대화 스타일은?",
     options: [
-      { text: "\"뭐가 힘든데? 같이 해결책 찾아보자!\"", trait: "logical" },
-      { text: "\"힘들었구나... 내가 옆에 있을게 ㅠㅠ\"", trait: "emotional" }
-    ]
+      { text: "말하지 않아도 다 알아. 넌 내 마음의 가독성 1위니까.", languages: ["python", "javascript"] },
+      {
+        text: "모호한 말 대신 명확하게 말해줘. 애매한 말은 Syntax Error 일 뿐.",
+        languages: ["cpp", "rust", "typescript"],
+      },
+    ],
   },
   {
     id: 3,
-    question: "연인에게 서프라이즈 선물을 준비한다면?",
+    question: "단둘이 있을 때의 유머는?",
     options: [
-      { text: "실용적이고 오래 쓸 수 있는 선물", trait: "practical" },
-      { text: "감동적이고 예쁜 선물 (쓸모는 모르겠음)", trait: "aesthetic" }
-    ]
+      { text: "선을 가끔 넘지만 웃겨. 후회는 나중에", languages: ["javascript"] },
+      { text: "예의 없는 드립은 내 사전엔 없어. 농담도 선을 지켜서 해줘.", languages: ["java", "typescript"] },
+    ],
   },
   {
     id: 4,
-    question: "연인과 의견 충돌이 생겼을 때?",
+    question: "우리만의 '비밀 암호'?",
     options: [
-      { text: "논리적으로 토론해서 결론 내기", trait: "confrontational" },
-      { text: "일단 시간을 두고 나중에 얘기하기", trait: "avoidant" }
-    ]
+      { text: "오직 너와 나만 부를 수 있는 암호가 있다면 너무 설레.. 🔐", languages: ["cpp", "swift"] },
+      { text: "그런 건 유치해.", languages: ["python"] },
+    ],
   },
   {
     id: 5,
-    question: "이상적인 연인과의 주말은?",
+    question: "싸웠을 때 연인의 태도는?",
     options: [
-      { text: "새로운 곳 탐험하며 활동적으로!", trait: "adventurous" },
-      { text: "집에서 넷플릭스 보며 뒹굴뒹굴", trait: "homebody" }
-    ]
+      { text: "미안해, 내가 다 잘못했어.", languages: ["python"] },
+      {
+        text: "왜 화가 난거야? 이유를 말해줘. 근본 원인 없는 사과는 안 받아.",
+        languages: ["cpp", "rust"],
+      },
+    ],
   },
   {
     id: 6,
-    question: "연인의 매력 포인트는?",
+    question: "연인이 나에게 잔소리를 한다면?",
     options: [
-      { text: "믿음직하고 안정적인 모습", trait: "stable" },
-      { text: "예측불가! 매일 새로운 매력", trait: "unpredictable" }
-    ]
+      { text: "오타 하나도 그냥 못 넘어감. 말투 하나, 눈빛 하나에도 엄격한 타입.", languages: ["typescript", "rust"] },
+      { text: "결과만 좋으면 됐지. 사소한 경고는 우리 사랑을 멈출 수 없어.", languages: ["javascript", "python"] },
+    ],
   },
   {
     id: 7,
-    question: "연인과 함께 프로젝트를 한다면?",
+    question: "갑작스러운 돌발 상황이 생겼을 때?",
     options: [
-      { text: "역할 분담 철저히! 각자 맡은 거 책임지기", trait: "independent" },
-      { text: "뭐든 같이 하자! 페어로 움직이기", trait: "collaborative" }
-    ]
+      { text: "그 자리에서 고쳐줄게. 난 실시간으로 사랑을 Hotfix 하거든.", languages: ["javascript"] },
+      { text: "이미 모든 경우의 수를 다 따져봤지. 플랜 B, C, D까지 있어. 걱정마.", languages: ["java", "csharp"] },
+    ],
   },
   {
     id: 8,
+    question: "연인이 나를 구속하는 정도는?",
+    options: [
+      {
+        text: "어디서 누구와 뭘 하는지 전부 알려줘. 숨기는 게 있는 사랑은 취약할 뿐.",
+        languages: ["rust", "cpp"],
+      },
+      { text: "널 믿어. 그렇지만, 네 행동은 네가 책임져.", languages: ["javascript", "python"] },
+    ],
+  },
+  {
+    id: 9,
+    question: "데이트 코스 스타일은?",
+    options: [
+      {
+        text: "요즘 핫한 건 내가 다 찾아뒀어. 두쫀쿠? 봄동비빔밥? 버터떡? 말만 해.",
+        languages: ["javascript", "swift"],
+      },
+      {
+        text: "난 이미 검증된 맛집만 데려가. 괜한 시도하다가 데이트를 망칠 순 없잖아?",
+        languages: ["java", "csharp"],
+      },
+    ],
+  },
+  {
+    id: 10,
+    question: "연인의 취미 생활은?",
+    options: [
+      { text: "이것저것 다 해보는 호기심 많은 스타일 — 완성은 나중에", languages: ["python", "javascript"] },
+      { text: "한 분야의 끝판왕. 전문가인 나 어때?", languages: ["cpp", "swift"] },
+    ],
+  },
+  {
+    id: 11,
+    question: "기념일 챙기는 방식은?",
+    options: [
+      { text: "널 감동시킬 서프라이즈 이벤트 계획서 10장 준비완료.", languages: ["csharp", "swift"] },
+      { text: "내 진심을 담아 밤새 직접 널 위한 편지를 작성했어.", languages: ["python", "java"] },
+    ],
+  },
+  {
+    id: 12,
+    question: "여행 스타일은?",
+    options: [
+      { text: "무계획이 계획. 발길이 닿는 대로 가는거야.", languages: ["javascript"] },
+      { text: "분 단위 일정표를 A4용지로 출력해 전달. 수정 시 여행은 종료야.", languages: ["typescript", "java"] },
+    ],
+  },
+  {
+    id: 13,
+    question: "경제 관념은?",
+    options: [
+      { text: "인생은 한번뿐! 일단 질러!", languages: ["javascript"] },
+      { text: "새는 구멍없이 자산 관리. 적금은 확실하게.", languages: ["java", "csharp"] },
+    ],
+  },
+  {
+    id: 14,
+    question: "연인의 커리어는?",
+    options: [
+      { text: "대기업의 안정적인 연봉 어때? 절대 짤리지 않는 안정감을 줄게.", languages: ["java", "csharp"] },
+      { text: "지금은 작은 스타트업이지만, 내 가치는 무궁무진해. 나를 Import 해볼래?", languages: ["python", "swift"] },
+    ],
+  },
+  {
+    id: 15,
+    question: "함께 성장하는 방식은?",
+    options: [
+      { text: "네 실수는 내가 Code Review 해줄게. 우린 서로를 최적화하는 사이니까.", languages: ["typescript", "rust"] },
+      { text: "잘했어. 응원이 최고의 성능 향상이지. 넌 존재 자체로 뛰어나.", languages: ["python"] },
+    ],
+  },
+  {
+    id: 16,
+    question: '"나 사랑해?" 라는 질문에 대한 연인의 대답은?',
+    options: [
+      { text: "당연하지. 내 마음은 immutable이야. 절대 변하지 않아.", languages: ["java", "csharp"] },
+      {
+        text: "어제보다 오늘 1.25배 더. 부동소수점 오차만큼 조금 더 널 좋아해.",
+        languages: ["python", "javascript"],
+      },
+    ],
+  },
+  {
+    id: 17,
+    question: "연인이 갑자기 암호 같은 카톡을 보낸다면?",
+    options: [
+      { text: "나도 암호로 답장한다.", languages: ["javascript"] },
+      { text: "무슨 말이야?", languages: ["cpp", "rust"] },
+    ],
+  },
+  {
+    id: 18,
+    question: "데이트 중 길을 잃었다면?",
+    options: [
+      { text: "길을 잃은 게 아냐. 우린 지금 새로운 영역을 탐험하는 중인거야.", languages: ["python"] },
+      { text: "이 경로는 내 설계엔 없었는데? 이 접근은 사절이야.", languages: ["cpp", "java"] },
+    ],
+  },
+  {
+    id: 19,
+    question: "내가 연인의 생일을 잊어버렸을 때 연인의 반응은..?",
+    options: [
+      { text: "서운하지만 다음엔 캘린더 API 연동해줘..", languages: ["typescript"] },
+      {
+        text: "요새 신경 쓸 틈이 없었나봐? 시간을 내던지 뇌 용량을 업그레이드 해봐.",
+        languages: ["cpp", "rust"],
+      },
+    ],
+  },
+  {
+    id: 20,
+    question: "우리 궁합을 점수로 매긴다면?",
+    options: [
+      { text: "99점. 나머지 1점은 같이 채워가는 거지.", languages: ["python", "java"] },
+      { text: "0x64점. 즉 100점임. 설명 끝.", languages: ["cpp", "csharp"] },
+    ],
+  },
+  {
+    id: 21,
     question: "연인에게 가장 듣고 싶은 말은?",
     options: [
-      { text: "\"넌 정말 똑똑해, 존경스러워\"", trait: "intellectual" },
-      { text: "\"넌 정말 매력 있어, 빠져들겠어\"", trait: "charming" }
-    ]
-  }
+      {
+        text: "너는 내 인생의 main() 함수야. 너 없이는 나라는 시스템은 구동조차 안 돼.",
+        languages: ["c", "java"],
+      },
+      {
+        text: "너라는 라이브러리 없이는 나는 그저 텅빈 Hello World야.",
+        languages: ["python", "javascript"],
+      },
+    ],
+  },
 ];
 
-// 프로그래밍 언어 연인 데이터
-export const languagePartners = {
-  male: [
-    {
-      id: "python",
-      name: "파이썬",
-      emoji: "🐍",
-      color: "#FFD43B",
-      traits: ["flexible", "emotional", "practical", "avoidant", "homebody", "stable", "collaborative", "charming"],
-      personality: "다정다감 집순이 남친",
-      description: "편하고 쉬운 게 최고지~ 너만 있으면 집이 천국이야 💕",
-      flirtLines: [
-        "야, import girlfriend 했더니 네가 나왔어... 버그 아니지?",
-        "넌 나의 indentation이야. 없으면 에러나거든 💔",
-        "print('사랑해') 했는데 왜 내 심장에서 출력되지?",
-        "너랑 있으면 time.sleep() 필요 없어. 밤새 깨어있고 싶거든",
-        "우리 relationship = True로 설정하자 영원히..."
-      ],
-      catchphrase: "Life is short, you need 나야 나"
-    },
-    {
-      id: "javascript",
-      name: "자바스크립트",
-      emoji: "⚡",
-      color: "#F7DF1E",
-      traits: ["flexible", "emotional", "aesthetic", "confrontational", "adventurous", "unpredictable", "collaborative", "charming"],
-      personality: "변덕쟁이 바람둥이 남친",
-      description: "어디서든 돌아가는 남자~ 브라우저든 서버든 네 마음속이든!",
-      flirtLines: [
-        "undefined야? 내 마음속 네 자리는 항상 정의되어 있는데?",
-        "너 때문에 내 심장이 async하게 뛰어... await 좀 해줘 💓",
-        "NaN? 넌 Not a Number가 아니라 Number One이야",
-        "callback 지옥에 빠져도 좋아, 네가 부르는 거라면...",
-        "너는 내 마음의 eventListener야. 항상 반응하게 돼"
-      ],
-      catchphrase: "I Promise to love you... then().catch()"
-    },
-    {
-      id: "java",
-      name: "자바",
-      emoji: "☕",
-      color: "#007396",
-      traits: ["structured", "logical", "practical", "confrontational", "homebody", "stable", "independent", "intellectual"],
-      personality: "원칙주의 꼰대 남친",
-      description: "한번 시작하면 어디서든 똑같이 작동하는 남자. Write Once, Love Forever!",
-      flirtLines: [
-        "public class MyHeart extends OnlyForYou implements Forever { }",
-        "너는 내 Singleton이야. 세상에 단 하나뿐인...",
-        "Exception 처리? 너 없는 상황은 처리 불가야",
-        "new Relationship(you, me)로 인스턴스 생성하자",
-        "너를 final로 선언할게. 절대 변하지 않게..."
-      ],
-      catchphrase: "Write Once, 사랑해 Anywhere"
-    },
-    {
-      id: "cpp",
-      name: "C++",
-      emoji: "🔧",
-      color: "#00599C",
-      traits: ["structured", "logical", "practical", "confrontational", "adventurous", "stable", "independent", "intellectual"],
-      personality: "까칠한 능력자 남친",
-      description: "복잡하지만 그만큼 깊이가 있어. 메모리처럼 넌 내 마음에 직접 접근해...",
-      flirtLines: [
-        "너를 포인터로 가리키고 싶어... 직접적으로 💕",
-        "delete heart; 했는데 너 생각에 memory leak 났어",
-        "너는 내 private 멤버야. 다른 클래스는 접근 금지!",
-        "segmentation fault... 아, 네 미모에 뇌가 멈췄네",
-        "virtual 연애 말고 real 연애하자..."
-      ],
-      catchphrase: "You're my only reference"
-    },
-    {
-      id: "rust",
-      name: "러스트",
-      emoji: "🦀",
-      color: "#CE422B",
-      traits: ["structured", "logical", "practical", "confrontational", "adventurous", "stable", "independent", "intellectual"],
-      personality: "안전제일 완벽주의 남친",
-      description: "메모리 안전하게, 사랑도 안전하게! 버그 없는 관계 보장해줄게~",
-      flirtLines: [
-        "너의 ownership을 갖고 싶어... borrow 말고 영원히",
-        "unsafe 블록 없이도 네 마음에 접근하고 싶어",
-        "lifetime이 'static이었으면... 우리 사랑처럼",
-        "너 없인 compile error야. 실행조차 안 돼",
-        "Result<Love, Error>? 너랑은 항상 Ok(Love)야"
-      ],
-      catchphrase: "Zero-cost abstraction, 무한대 사랑"
-    },
-    {
-      id: "go",
-      name: "고랭",
-      emoji: "🐹",
-      color: "#00ADD8",
-      traits: ["structured", "logical", "practical", "avoidant", "homebody", "stable", "collaborative", "intellectual"],
-      personality: "심플 이즈 베스트 남친",
-      description: "복잡한 거 싫어! 단순하게 사랑하고 빠르게 행동하는 남자야~",
-      flirtLines: [
-        "go func() { 사랑해 }() 동시에 여러 번 말해줄 수 있어",
-        "channel로 내 마음 전송할게 <- love",
-        "defer goodbye() 안 할 거야. 절대 안 헤어져",
-        "interface{} 같은 너... 뭐든 될 수 있는 매력!",
-        "error handling? 너랑은 에러 날 일 없어"
-      ],
-      catchphrase: "Simple love, Concurrent heart"
-    }
-  ],
-  female: [
-    {
-      id: "python",
-      name: "파이썬",
-      emoji: "🐍",
-      color: "#FFD43B",
-      traits: ["flexible", "emotional", "practical", "avoidant", "homebody", "stable", "collaborative", "charming"],
-      personality: "다정다감 집순이 여친",
-      description: "편하고 쉬운 게 최고지~ 너만 있으면 집이 천국이야 💕",
-      flirtLines: [
-        "오빠는 내 import문이야... 없으면 아무것도 안 돼 💔",
-        "for i in range(영원): print('사랑해') 이거 실행할게",
-        "len(내마음) 하면 overflow 나와... 너 때문에",
-        "오빠는 내 main()이야. 항상 먼저 실행되는...",
-        "우리 True and True 하자... 결과는 당연히 True잖아 💕"
-      ],
-      catchphrase: "Life is short, 오빠만 있으면 돼"
-    },
-    {
-      id: "javascript",
-      name: "자바스크립트",
-      emoji: "⚡",
-      color: "#F7DF1E",
-      traits: ["flexible", "emotional", "aesthetic", "confrontational", "adventurous", "unpredictable", "collaborative", "charming"],
-      personality: "변덕스러운 매력녀 여친",
-      description: "어디서든 빛나는 여자~ 근데 가끔 예상 못 한 행동할 수도? 테헤★",
-      flirtLines: [
-        "typeof 내마음 === 'undefined'였는데... 오빠 만나고 'love'야",
-        "오빠는 내 DOM이야... 맘대로 조작당해줄게? 💓",
-        "Promise.resolve(우리사랑) 했어. reject 없어~",
-        "오빠 생각에 setTimeout(0)도 못 기다리겠어...",
-        "hoisting처럼 오빠를 맨 위로 올려줄게 내 마음속에서"
-      ],
-      catchphrase: "I'll never return false to you"
-    },
-    {
-      id: "java",
-      name: "자바",
-      emoji: "☕",
-      color: "#007396",
-      traits: ["structured", "logical", "practical", "confrontational", "homebody", "stable", "independent", "intellectual"],
-      personality: "원칙주의 커리어우먼 여친",
-      description: "체계적이고 안정적인 여자! 한번 정한 건 끝까지 가는 타입이야~",
-      flirtLines: [
-        "public void love() { System.out.println(\"오빠 사랑해\"); }",
-        "오빠는 내 Interface야... 구현은 내가 할게 💕",
-        "NullPointerException... 오빠 없으면 이거 뜨거든?",
-        "오빠를 private으로 선언할게. 나만 접근 가능하게...",
-        "extends Girlfriend implements OnlyYours { } 이게 나야"
-      ],
-      catchphrase: "Object-Oriented Love Only"
-    },
-    {
-      id: "swift",
-      name: "스위프트",
-      emoji: "🍎",
-      color: "#FA7343",
-      traits: ["structured", "logical", "aesthetic", "avoidant", "adventurous", "stable", "independent", "intellectual"],
-      personality: "세련된 도도녀 여친",
-      description: "Apple 감성 그 자체~ 비싸 보이지만 그만한 가치가 있어 💅",
-      flirtLines: [
-        "Optional<너>? 아니 필수야 필수!",
-        "guard let 오빠 = 내사랑 else { 죽어버려 }",
-        "오빠는 non-optional이야... unwrap 필요 없어 💕",
-        "@IBOutlet weak var 내마음: 오빠전용!",
-        "protocol Boyfriend { } 이거 오빠만 채택 가능~"
-      ],
-      catchphrase: "Designed by Apple in my Heart"
-    },
-    {
-      id: "ruby",
-      name: "루비",
-      emoji: "💎",
-      color: "#CC342D",
-      traits: ["flexible", "emotional", "aesthetic", "avoidant", "homebody", "unpredictable", "collaborative", "charming"],
-      personality: "감성 문학소녀 여친",
-      description: "우아하고 아름다운 코드처럼... 오빠와의 사랑도 예술이야 💕",
-      flirtLines: [
-        "puts '사랑해' * 무한대 하고 싶어",
-        "오빠는 내 gem이야... 설치하면 인생이 바뀌는...",
-        "nil? 오빠 없는 내 마음이 nil이야",
-        ".each { |순간| 오빠_생각.push(순간) } 이게 내 일상",
-        "begin 연애 rescue 실패 => 오빠_만나기 end"
-      ],
-      catchphrase: "A Programmer's Best Friend is 오빠"
-    },
-    {
-      id: "typescript",
-      name: "타입스크립트",
-      emoji: "📘",
-      color: "#3178C6",
-      traits: ["structured", "logical", "practical", "confrontational", "adventurous", "stable", "collaborative", "intellectual"],
-      personality: "꼼꼼 완벽주의 여친",
-      description: "타입 체크하듯 꼼꼼하게 챙겨줄게! 에러 없는 연애 보장~",
-      flirtLines: [
-        "type 내사랑 = 오빠 // 다른 타입은 에러",
-        "interface Boyfriend { name: '오빠', cute: true, mine: always }",
-        "오빠: string | number? 아니 only 오빠 타입이야",
-        "as const로 우리 사랑 고정할게... readonly로!",
-        "generic<오빠>처럼... 오빠만 받는 함수야 나는"
-      ],
-      catchphrase: "Type-safe Love Forever"
-    }
-  ]
-};
+function scoreTagToPartnerId(tag: string): string {
+  return tag === "c" ? "cpp" : tag;
+}
 
-// 404 결과 데이터
-export const notFoundResults = {
-  male: {
-    title: "404 남자친구 Not Found",
-    subtitle: "이런... 서버에서 남자친구를 찾을 수 없습니다 😢",
-    description: "당신의 이상형은 아직 이 세상에 컴파일되지 않았어요...\n하지만 걱정 마세요! 언젠간 당신의 코드에 완벽히 맞는 사람이 나타날 거예요!",
-    consolation: [
-      "서버 점검 중... 사랑은 유지보수가 필요해요",
-      "Connection timeout... 인연의 끈이 잠시 끊겼나 봐요",
-      "DNS 조회 실패... 운명의 주소를 다시 찾아볼게요"
-    ]
+type Gender = "male" | "female";
+
+type Gendered<T> = T | { male: T; female: T };
+
+export function pickGendered<T extends string>(value: Gendered<T>, gender: Gender): T {
+  return typeof value === "string" ? value : value[gender];
+}
+
+/** 8유형 + 랜덤 유니콘 404 (약 10%) */
+export const UNICORN_RESULT_CHANCE = 0.1;
+
+const resultCopyBase = {
+  python: {
+    nameEn: "Python",
+    archetype: "다정다감 해결사",
+    tagline: "이거 import 하면 나랑 사귀는 거다?",
+    detailDescription:
+      "당신의 복잡하고 얽힌 일상을 단 몇 줄의 대화로 심플하게 정리해 줄 만능 해결사입니다. 누구에게나 친절하고 이해하기 쉬운 성격으로, 당신이 힘들 때마다 필요한 위로와 해결책을 척척 import 해서 선물해 줄 거예요. \"코드는 읽기 쉬워야 한다\"는 철학처럼, 당신의 마음을 읽는 데에도 천부적인 재능이 있습니다. 가끔은 너무 여유로워 보여 긴장감이 없을 수 있지만, 그건 당신을 위해 자신의 내부적인 복잡함을 모두 추상화하여 숨겼기 때문이랍니다. 언제 어디서든 당신이 호출만 하면 달려와 줄 가장 따뜻한 인터프리터 같은 연인입니다.",
+    resultWarning:
+      "너무 편한 위로만 기대하면 상대의 속마음은 영영 블랙박스로 남을 수 있어요. 가끔은 당신이 먼저 깊은 대화를 요청해 보세요.",
   },
-  female: {
-    title: "404 여자친구 Not Found",
-    subtitle: "이런... 서버에서 여자친구를 찾을 수 없습니다 😢",
-    description: "당신의 이상형은 아직 이 세상에 컴파일되지 않았어요...\n하지만 걱정 마세요! 언젠간 당신의 코드에 완벽히 맞는 사람이 나타날 거예요!",
-    consolation: [
-      "서버 점검 중... 사랑은 유지보수가 필요해요",
-      "Connection timeout... 인연의 끈이 잠시 끊겼나 봐요",
-      "DNS 조회 실패... 운명의 주소를 다시 찾아볼게요"
-    ]
-  }
+  javascript: {
+    nameEn: "JavaScript",
+    archetype: "트렌디한 자유영혼",
+    tagline: "이 Event 안에 너 있다.",
+    detailDescription:
+      "매일 새로운 프레임워크처럼 변신하며 당신을 지루할 틈 없게 만드는 트렌드 세터입니다. 웹의 어디에나 존재하듯 당신의 일상 모든 곳에 스며들어 활력을 불어넣죠. 당신의 아주 작은 반응(Event)에도 실시간으로 응답하며, 때로는 비동기적으로 예상치 못한 감동을 주기도 합니다. 유연함이 무기라 어떤 상황에서도 당신에게 맞춰줄 준비가 되어 있지만, 가끔은 너무 많은 이벤트가 발생해 당신을 정신없게 만들지도 몰라요. 하지만 그 역동적인 에너지와 화려한 퍼포먼스는 당신의 세상을 누구보다 화려한 인터랙티브 아트로 만들어 줄 것입니다.",
+    resultWarning:
+      "이벤트가 한꺼번에 터지면 감정 버퍼가 넘칠 수 있어요. ‘잠깐만 동기 모드’로 쉬어 가는 약속도 연애 스펙에 넣어 두세요.",
+  },
+  java: {
+    nameEn: "Java",
+    archetype: "확신의 결혼상",
+    tagline: {
+      male: "저 남자가 내 Object 다, 저 남자가 내 Class 다. 왜 말을 못하냐고!",
+      female: "저 여자가 내 Object 다, 저 여자가 내 Class 다. 왜 말을 못하냐고!",
+    },
+    detailDescription:
+      "가벼운 만남보다는 튼튼한 미래를 설계하는 데 진심인 타입입니다. 첫인상은 다소 딱딱하고 규칙이 많아 고지식해 보일 수 있지만, 한 번 시작한 관계(Project)는 절대 중도 포기하지 않는 강직한 책임감을 가졌죠. \"한 번 작성하면 어디서든 돌아간다\"는 원칙처럼, 당신이 어디에 있든 변치 않는 사랑을 줄 준비가 되어 있습니다. 당신과의 미래를 객체지향적으로 꼼꼼하게 설계하고, 예기치 못한 갈등(Exception)조차 완벽하게 핸들링하며 안정적인 배포(결혼)까지 책임질 가장 듬직한 인생의 파트너입니다.",
+    resultWarning:
+      "모든 갈등을 Exception 처리하려 들면 ‘설명 없는 감정’은 스택에 쌓이기만 해요. 규칙 밖의 수다도 가끔은 릴리즈 노트에 적어 주세요.",
+  },
+  csharp: {
+    nameEn: "C#",
+    archetype: "엘리트 완벽주의자",
+    tagline: "우리 인터페이스 완벽하지않아? 너랑 나랑 Build 한 번 눌러볼까.",
+    detailDescription:
+      "세련된 정장처럼 깔끔하고 스마트한 매너를 자랑합니다. 당신과의 데이트 코스부터 기념일 챙기기까지, 모든 과정을 닷넷 프레임워크처럼 체계적이고 매끄럽게 관리하죠. 논리적이고 깔끔한 화법으로 당신의 고민을 정리해 주며, 어떤 예외 상황이 닥쳐도 당황하지 않고 우아하게 해결책을 제시합니다. 세련된 도시적 감성과 탄탄한 능력을 동시에 갖춘 이 사람은, 당신의 평범한 일상을 윈도우 배경화면처럼 아름답고 안정적으로 유지해 줄 가장 현대적인 연인입니다.",
+    resultWarning:
+      "빌드는 성공해도 사람의 피로도는 경고 없이 누적돼요. 완벽한 일정표 옆에 ‘아무것도 안 하는 날’ 슬롯을 비워 두세요.",
+  },
+  cpp: {
+    nameEn: "C++",
+    archetype: {
+      male: "츤데레 뇌섹남",
+      female: "츤데레 뇌섹녀",
+    },
+    tagline: "코드가 좋아서, 코드가 좋지 않아서. 너와 함께한 모든 Memory가 눈부셨다.",
+    detailDescription:
+      "겉으로는 차갑고 냉철한 실력자처럼 보이지만, 사실 속마음은 누구보다 깊고 섬세한 '츤데레'입니다. 당신의 아주 작은 습관까지 메모리 단위로 기억(Memory)하고, 주소(Address)를 찾아가듯 당신의 진심을 정확히 꿰뚫어 보죠. 다가가기까지 다소 시간이 걸리고 까다로울 수 있지만, 한 번 소중한 사람으로 등록되면 자신의 모든 리소스를 할당해 헌신합니다. 성능 최적화에 목숨 거는 이 사람처럼, 당신에게 가장 최고의 효율과 깊은 사랑을 줄 준비가 된, 알면 알수록 진국인 사람입니다.",
+    resultWarning:
+      "말 안 하는 서운함은 메모리 누수로 이어질 수 있어요. 포인터만 찍지 말고, 가끔은 감정도 직접 역참조해 주세요.",
+  },
+  typescript: {
+    nameEn: "TypeScript",
+    archetype: "섬세한 잔소리꾼",
+    tagline: "혹시.. 나 너 Type Check 하고 있냐?",
+    detailDescription:
+      "당신이 실수하거나 상처받지 않도록 사소한 것 하나하나 챙겨주는 세밀한 연인입니다. 때로는 \"밥은 먹었니?\", \"차 조심해\" 같은 잔소리가 '타입 체크'처럼 엄격하게 느껴질 수 있지만, 사실 당신의 삶에 치명적인 오류(Runtime Error)가 생기지 않기를 바라는 깊은 애정의 표현이죠. 당신의 불확실한 미래를 명확한 타입으로 정의해 주며, 어떤 돌발 상황에서도 당신을 안전하게 가이드합니다. 당신이 더 나은 사람이 될 수 있도록 곁에서 꼼꼼하게 컴파일해 주는, 세상에서 가장 다정한 모범생입니다.",
+    resultWarning:
+      "모든 순간을 strict 모드로만 살려 하면 숨이 막힐 수 있어요. 가끔은 ‘타입 없는 하루’도 관계의 정상 빌드에 포함돼요.",
+  },
+  rust: {
+    nameEn: "Rust",
+    archetype: "철벽 과보호론자",
+    tagline: "한눈팔지 마. 내 Ownership 안이 제일 안전해.",
+    detailDescription:
+      "당신을 향한 독점욕과 소유권(Ownership)이 조금 강하게 느껴질지도 모릅니다. 하지만 그것은 당신을 세상의 온갖 풍파와 에러로부터 완벽하게 격리해 지켜내기 위한 철저한 보호 본능입니다. 당신에게 상처(Memory Leak)가 날 상황을 절대 허락하지 않으며, 단 하나의 논리적 결점도 용납하지 않는 철벽 수호자이죠. 처음엔 조금 답답할 정도로 엄격해 보일 수 있지만, 그 경계 안으로 들어가는 순간 당신은 세상에서 가장 안전하고 견고한 사랑을 받게 될 것입니다.",
+    resultWarning:
+      "안전 구역이 너무 좁아지면 상대는 borrow조차 못 하고 멀어질 수 있어요. 가끔은 unsafe 블록 없이 밖으로 나가는 모험도 같이 해보세요.",
+  },
+  swift: {
+    nameEn: "Swift",
+    archetype: "감성충만 전문직",
+    tagline: "내 인생의 Main Storyboard 주인공은 너야.",
+    detailDescription:
+      "독보적인 감각과 세련된 비주얼을 자랑하는 '애플' 감성의 예술가 스타일입니다. 누구나 좋아할 만한 화려한 외모와는 달리, 오직 당신 한 사람에게만 최적화된 로맨틱한 일상을 설계하는 지독한 순애보를 가졌습니다. 당신과의 매 순간을 한 폭의 화보 같은 UI로 그려내며, 가장 현대적이고 트렌디한 방식으로 사랑을 표현합니다. 특정 분야의 전문직처럼 자신의 일과 사랑에 대한 자부심이 강하며, 오직 당신이라는 단 하나의 타겟 디바이스에만 자신의 모든 열정을 쏟아붓는 감성적인 연인입니다.",
+    resultWarning:
+      "화려한 연출 뒤에 지친 본체가 숨어 있을 수 있어요. 필터 끄고 말하는 시간을 스토리보드에 꼭 넣어 두세요.",
+  },
+} as const;
+
+export type LanguagePartner = {
+  id: string;
+  name: string;
+  nameEn: string;
+  emoji: string;
+  color: string;
+  archetype: string;
+  tagline: string;
+  detailDescription: string;
+  /** 결과 화면 하단 타입별 주의 문구 */
+  resultWarning: string;
 };
 
-// 결과 계산 함수
-export function calculateResult(answers: string[], gender: 'male' | 'female'): typeof languagePartners.male[0] | null {
-  // 10% 확률로 404 결과
-  if (Math.random() < 0.1) {
+function buildPartners(gender: Gender): LanguagePartner[] {
+  const defs: Array<{
+    id: string;
+    name: string;
+    emoji: string;
+    color: string;
+    key: keyof typeof resultCopyBase;
+  }> = [
+    { id: "python", name: "파이썬", emoji: "🐍", color: "#FFD43B", key: "python" },
+    { id: "javascript", name: "자바스크립트", emoji: "⚡", color: "#F7DF1E", key: "javascript" },
+    { id: "java", name: "자바", emoji: "☕", color: "#007396", key: "java" },
+    { id: "csharp", name: "C#", emoji: "♯", color: "#239120", key: "csharp" },
+    { id: "cpp", name: "C++", emoji: "🔧", color: "#00599C", key: "cpp" },
+    { id: "rust", name: "러스트", emoji: "🦀", color: "#CE422B", key: "rust" },
+    { id: "typescript", name: "타입스크립트", emoji: "📘", color: "#3178C6", key: "typescript" },
+    { id: "swift", name: "스위프트", emoji: "🍎", color: "#FA7343", key: "swift" },
+  ];
+
+  return defs.map((d) => {
+    const copy = resultCopyBase[d.key];
+    return {
+      id: d.id,
+      name: d.name,
+      nameEn: copy.nameEn,
+      emoji: d.emoji,
+      color: d.color,
+      archetype: pickGendered(copy.archetype as Gendered<string>, gender),
+      tagline: pickGendered(copy.tagline as Gendered<string>, gender),
+      detailDescription: copy.detailDescription,
+      resultWarning: copy.resultWarning,
+    };
+  });
+}
+
+export const languagePartners = {
+  male: buildPartners("male"),
+  female: buildPartners("female"),
+};
+
+/** 만우절 유니콘 404 (랜덤 등장) */
+export const unicornNotFound = {
+  headline: "404 NOT FOUND: 상상속의 유니콘",
+  tagline: "Error 404: 현실을 직시하세요",
+  detailDescription:
+    "축하합니다! 당신은 이 세상 어떤 알고리즘으로도 정의할 수 없는 유니콘 같은 이상형을 꿈꾸고 계시군요. 다정하면서도 냉철하고, 자유로우면서도 책임감 넘치는 그 완벽한 존재는 안타깝게도 현재 서버상에 존재하지 않습니다. 혹시 테스트 도중 모든 질문에 '보통이다'라고 답하며 진심을 숨기진 않으셨나요? 시스템은 당신의 거짓된 데이터에 응답하지 않습니다. 잠시 웹 브라우저를 끄고 거울을 보며 당신 곁의 평범하지만 소중한 사람들을 떠올려 보세요. (만우절이니까요! 다시 한 번 진심을 담해 테스트해 보시겠어요?)",
+} as const;
+
+export type UnicornNotFound = typeof unicornNotFound;
+
+/** 각 선택에서 나온 언어 태그들의 배열 */
+export function calculateResult(
+  answerLanguageTags: string[],
+  gender: Gender
+): LanguagePartner | null {
+  if (Math.random() < UNICORN_RESULT_CHANCE) {
     return null;
   }
 
   const partners = languagePartners[gender];
-  
-  // 각 파트너와의 trait 매칭 점수 계산
-  const scores = partners.map(partner => {
-    const matchCount = answers.filter(answer => partner.traits.includes(answer)).length;
-    return { partner, score: matchCount };
-  });
+  const counts: Record<string, number> = {};
 
-  // 최고 점수 파트너 반환 (동점이면 랜덤)
-  const maxScore = Math.max(...scores.map(s => s.score));
-  const topPartners = scores.filter(s => s.score === maxScore);
+  for (const tag of answerLanguageTags) {
+    const id = scoreTagToPartnerId(tag);
+    counts[id] = (counts[id] ?? 0) + 1;
+  }
+
+  const scores = partners.map((partner) => ({
+    partner,
+    score: counts[partner.id] ?? 0,
+  }));
+
+  const maxScore = Math.max(...scores.map((s) => s.score));
+  const topPartners = scores.filter((s) => s.score === maxScore);
   const selected = topPartners[Math.floor(Math.random() * topPartners.length)];
-  
+
   return selected.partner;
 }

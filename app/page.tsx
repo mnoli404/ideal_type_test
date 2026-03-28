@@ -5,7 +5,7 @@ import { IntroScreen } from "@/components/intro-screen";
 import { QuizScreen } from "@/components/quiz-screen";
 import { LoadingScreen } from "@/components/loading-screen";
 import { ResultScreen } from "@/components/result-screen";
-import { calculateResult, languagePartners, notFoundResults } from "@/lib/quiz-data";
+import { calculateResult, languagePartners, unicornNotFound } from "@/lib/quiz-data";
 
 export type GameState = "intro" | "quiz" | "loading" | "result";
 export type Gender = "male" | "female";
@@ -68,7 +68,7 @@ export default function Home() {
         <ResultScreen
           result={result}
           isNotFound={isNotFound}
-          notFoundData={notFoundResults[userGender]}
+          notFoundContent={unicornNotFound}
           userName={userName}
           gender={userGender}
           onRestart={handleRestart}

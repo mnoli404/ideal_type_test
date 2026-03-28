@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Heart, AlertCircle, Code } from "lucide-react";
 import { quizQuestions } from "@/lib/quiz-data";
-import { Header } from "./header";
 import { BottomNav } from "./bottom-nav";
 
 interface QuizScreenProps {
@@ -29,8 +28,8 @@ export function QuizScreen({ userName, onComplete }: QuizScreenProps) {
     if (selectedOption === null || isAnimating) return;
 
     setIsAnimating(true);
-    const trait = question.options[selectedOption].trait;
-    const newAnswers = [...answers, trait];
+    const picked = question.options[selectedOption].languages;
+    const newAnswers = [...answers, ...picked];
     setAnswers(newAnswers);
 
     setTimeout(() => {
@@ -46,16 +45,14 @@ export function QuizScreen({ userName, onComplete }: QuizScreenProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header currentTab="love-lab" />
-
       {/* Progress Hearts */}
       <div className="bg-gradient-to-b from-primary/10 to-transparent py-4">
         <div className="max-w-md mx-auto px-4">
-          <div className="flex items-center justify-center gap-1">
+          <div className="flex flex-wrap items-center justify-center gap-0.5 max-w-md mx-auto px-1">
             {quizQuestions.map((_, i) => (
               <Heart
                 key={i}
-                className={`w-4 h-4 transition-all ${
+                className={`w-3 h-3 transition-all ${
                   i <= currentQuestion
                     ? "text-primary fill-primary"
                     : "text-primary/30"
@@ -73,14 +70,14 @@ export function QuizScreen({ userName, onComplete }: QuizScreenProps) {
             <Code className="w-5 h-5 text-primary" />
           </div>
           <div className="text-xs font-medium text-muted-foreground">
-            <span className="text-primary">C++ Cutie</span>
+            <span className="text-primary">언어 궁합 테스트</span>
           </div>
         </div>
 
         {/* Question Number */}
         <div className="text-center mb-4">
-          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-            QUESTION 0{currentQuestion + 1}: THE CRASH TEST
+          <span className="text-xs font-bold text-muted-foreground tracking-wider">
+            질문 {String(currentQuestion + 1).padStart(2, "0")}
           </span>
         </div>
 
@@ -113,11 +110,8 @@ export function QuizScreen({ userName, onComplete }: QuizScreenProps) {
               >
                 {index === 0 ? "A" : "B"}
               </div>
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="font-medium text-foreground">{`'`}{option.text}{`'`}</p>
-                <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">
-                  {index === 0 ? "FLIRTY MODE" : "COLD LOGIC"}
-                </p>
               </div>
             </button>
           ))}
@@ -147,7 +141,7 @@ export function QuizScreen({ userName, onComplete }: QuizScreenProps) {
           <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 flex items-start gap-3">
             <AlertCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
             <p className="text-sm text-muted-foreground">
-              {userName}님의 답변으로 당신이 Python인지 Stoic SQL인지 판단합니다...
+              {userName}님의 답변으로 8가지 언어 이상형(가끔 유니콘 404) 중 하나를 골라요...
             </p>
           </div>
         </div>

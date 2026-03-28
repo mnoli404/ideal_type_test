@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { Heart, Loader2 } from "lucide-react";
-import { Header } from "./header";
 import type { Gender } from "@/app/page";
 
 interface LoadingScreenProps {
@@ -50,8 +49,6 @@ export function LoadingScreen({ userName, gender }: LoadingScreenProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header currentTab="love-lab" />
-
       {/* Floating hearts background */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         {[...Array(12)].map((_, i) => (
